@@ -1,7 +1,21 @@
 import { saveTraineeData, loadTraineeData } from './storage.js';
+import { printError, generateUniqueId } from './helpers.js';
 
-function addTrainee() {
-  // TODO: Implement the logic
+function addTrainee(args) {
+  if (args.length !== 2) {
+    printError('Must provide first and last name');
+    return;
+  }
+  const trainees = loadTraineeData();
+  const id = generateUniqueId(trainees);
+  const newTrainee = {
+    id: id,
+    firstName: args[0],
+    lastName: args[1],
+  };
+  trainees.push(newTrainee);
+  saveTraineeData(trainees);
+  console.log(`CREATED: ${id} ${newTrainee.firstName} ${newTrainee.lastName}`);
 }
 
 function updateTrainee() {
@@ -21,5 +35,7 @@ function fetchAllTrainees() {
 }
 
 export function handleTraineeCommand(subcommand, args) {
-  // Read the subcommand and call the appropriate function with the arguments
+  if (subcommand === 'ADD') {
+    addTrainee(args);
+  }
 }
