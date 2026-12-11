@@ -78,7 +78,9 @@ function fetchTrainee(args) {
 }
 
 function fetchAllTrainees() {
-  // TODO: Implement the logic
+  const trainees = loadTraineeData();
+
+  console.log(trainees);
 }
 
 export function handleTraineeCommand(subcommand, args) {
@@ -90,5 +92,7 @@ export function handleTraineeCommand(subcommand, args) {
     deleteTrainee(args);
   } else if (subcommand === 'FETCH') {
     fetchTrainee(args);
+  } else if (subcommand === 'FETCHALL') {
+    fetchAllTrainees();
   }
 }
