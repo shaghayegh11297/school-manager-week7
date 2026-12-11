@@ -58,8 +58,23 @@ function deleteTrainee(args) {
 
   console.log(`DELETED: ${id}`);
 }
-function fetchTrainee() {
-  // TODO: Implement the logic
+function fetchTrainee(args) {
+  if (args.length !== 1) {
+    printError('Must provide ID');
+    return;
+  }
+
+  const trainees = loadTraineeData();
+  const id = Number(args[0]);
+
+  const trainee = trainees.find((trainee) => trainee.id === id);
+
+  if (!trainee) {
+    printError('Trainee not found');
+    return;
+  }
+
+  console.log(trainee);
 }
 
 function fetchAllTrainees() {
@@ -73,5 +88,7 @@ export function handleTraineeCommand(subcommand, args) {
     updateTrainee(args);
   } else if (subcommand === 'DELETE') {
     deleteTrainee(args);
+  } else if (subcommand === 'FETCH') {
+    fetchTrainee(args);
   }
 }
