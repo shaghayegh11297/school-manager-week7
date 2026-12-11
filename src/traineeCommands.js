@@ -18,8 +18,22 @@ function addTrainee(args) {
   console.log(`CREATED: ${id} ${newTrainee.firstName} ${newTrainee.lastName}`);
 }
 
-function updateTrainee() {
-  // TODO: Implement the logic
+function updateTrainee(args) {
+  if (args.length !== 3) {
+    printError('Must provide ID, first and last name');
+    return;
+  }
+  const trainees = loadTraineeData();
+  const id = Number(args[0]);
+  const trainee = trainees.find((trainee) => trainee.id === id);
+  if (!trainee) {
+    printError('Trainee not found');
+    return;
+  }
+  trainee.firstName = args[1];
+  trainee.lastName = args[2];
+  saveTraineeData(trainees);
+  console.log(`UPDATED: ${id} ${trainee.firstName} ${trainee.lastName}`);
 }
 
 function deleteTrainee() {
@@ -37,5 +51,7 @@ function fetchAllTrainees() {
 export function handleTraineeCommand(subcommand, args) {
   if (subcommand === 'ADD') {
     addTrainee(args);
+  } else if (subcommand === 'UPDATE') {
+    updateTrainee(args);
   }
 }
