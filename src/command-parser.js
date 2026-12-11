@@ -24,11 +24,17 @@ import { printError } from './helpers.js';
 export function parseCommand(command) {
   const parts = command.trim().split(/\s+/);
 
-  const category = parts[0]?.toUpperCase();
-  const action = parts[1]?.toUpperCase();
-
   if (!command.trim()) {
     return;
+  }
+
+  const category = parts[0];
+  const action = parts[1];
+
+  // EXIT COMMANDS
+  if (parts.length === 1 && (category === 'QUIT' || category === 'q')) {
+    console.log('\nGoodbye! Exiting the application...');
+    process.exit(0);
   }
 
   // TRAINEE COMMANDS
