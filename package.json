@@ -1,7 +1,7 @@
 {
   "name": "project-school-management-cli-template",
   "version": "1.0.0",
-  "description": "",
+  "description": "CLI application for managing trainees and coursess",
   "homepage": "https://github.com/HackYourFuture/project-school-management-cli-template#readme",
   "bugs": {
     "url": "https://github.com/HackYourFuture/project-school-management-cli-template/issues"
