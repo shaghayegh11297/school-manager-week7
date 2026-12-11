@@ -36,10 +36,28 @@ function updateTrainee(args) {
   console.log(`UPDATED: ${id} ${trainee.firstName} ${trainee.lastName}`);
 }
 
-function deleteTrainee() {
-  // TODO: Implement the logic
-}
+function deleteTrainee(args) {
+  if (args.length !== 1) {
+    printError('Must provide ID');
+    return;
+  }
 
+  const trainees = loadTraineeData();
+  const id = Number(args[0]);
+
+  const trainee = trainees.find((trainee) => trainee.id === id);
+
+  if (!trainee) {
+    printError('Trainee not found');
+    return;
+  }
+
+  const updatedTrainees = trainees.filter((trainee) => trainee.id !== id);
+
+  saveTraineeData(updatedTrainees);
+
+  console.log(`DELETED: ${id}`);
+}
 function fetchTrainee() {
   // TODO: Implement the logic
 }
@@ -53,5 +71,7 @@ export function handleTraineeCommand(subcommand, args) {
     addTrainee(args);
   } else if (subcommand === 'UPDATE') {
     updateTrainee(args);
+  } else if (subcommand === 'DELETE') {
+    deleteTrainee(args);
   }
 }
