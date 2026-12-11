@@ -1,4 +1,9 @@
-import { saveTraineeData, loadTraineeData } from './storage.js';
+import {
+  saveTraineeData,
+  loadTraineeData,
+  loadCourseData,
+  saveCourseData,
+} from './storage.js';
 import { printError, generateUniqueId } from './helpers.js';
 
 function addTrainee(args) {
@@ -45,18 +50,28 @@ function deleteTrainee(args) {
   const trainees = loadTraineeData();
   const id = Number(args[0]);
 
-  const trainee = trainees.find((trainee) => trainee.id === id);
+  const trainee = trainees.find((t) => t.id === id);
 
   if (!trainee) {
-    printError('Trainee not found');
+    printError(`Trainee with ID ${id} does not exist`);
     return;
   }
 
-  const updatedTrainees = trainees.filter((trainee) => trainee.id !== id);
+  const courses = loadCourseData();
+
+  for (const course of courses) {
+    course.participants = course.participants.filter(
+      (participantId) => participantId !== id
+    );
+  }
+
+  saveCourseData(courses);
+
+  const updatedTrainees = trainees.filter((t) => t.id !== id);
 
   saveTraineeData(updatedTrainees);
 
-  console.log(`DELETED: ${id}`);
+  console.log(`DELETED: ${id} ${trainee.firstName} ${trainee.lastName}`);
 }
 function fetchTrainee(args) {
   if (args.length !== 1) {
@@ -67,20 +82,38 @@ function fetchTrainee(args) {
   const trainees = loadTraineeData();
   const id = Number(args[0]);
 
-  const trainee = trainees.find((trainee) => trainee.id === id);
+  const trainee = trainees.find((t) => t.id === id);
 
   if (!trainee) {
-    printError('Trainee not found');
+    printError(`Trainee with ID ${id} does not exist`);
     return;
   }
 
-  console.log(trainee);
+  const courses = loadCourseData();
+
+  const courseNames = courses
+    .filter((course) => course.participants.includes(id))
+    .map((course) => course.name);
+
+  console.log(`${trainee.id} ${trainee.firstName} ${trainee.lastName}`);
+
+  console.log(
+    `Courses: ${courseNames.length > 0 ? courseNames.join(', ') : 'None'}`
+  );
 }
 
 function fetchAllTrainees() {
   const trainees = loadTraineeData();
 
-  console.log(trainees);
+  trainees.sort((a, b) => a.lastName.localeCompare(b.lastName));
+
+  console.log('Trainees:');
+
+  for (const trainee of trainees) {
+    console.log(`${trainee.id} ${trainee.firstName} ${trainee.lastName}`);
+  }
+
+  console.log(`\nTotal: ${trainees.length}`);
 }
 
 export function handleTraineeCommand(subcommand, args) {
@@ -90,9 +123,9 @@ export function handleTraineeCommand(subcommand, args) {
     updateTrainee(args);
   } else if (subcommand === 'DELETE') {
     deleteTrainee(args);
-  } else if (subcommand === 'FETCH') {
+  } else if (subcommand === 'GET') {
     fetchTrainee(args);
-  } else if (subcommand === 'FETCHALL') {
+  } else if (subcommand === 'GETALL') {
     fetchAllTrainees();
   }
 }
