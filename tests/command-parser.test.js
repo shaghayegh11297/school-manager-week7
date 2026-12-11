@@ -1,48 +1,76 @@
-import { describe, it } from 'node:test';
-import assert from 'node:assert/strict';
+import { describe, it, expect, vi } from 'vitest';
 
 import { parseCommand } from '../src/command-parser.js';
+import * as courseCommands from '../src/courseCommands.js';
 
 describe('Command Parser', () => {
   it('should recognize TRAINEE commands', () => {
-    const result = parseCommand('TRAINEE GETALL');
+    const spy = vi.spyOn(console, 'log');
 
-    assert.notEqual(result, 'Unknown command');
+    parseCommand('TRAINEE GETALL');
+
+    expect(spy).toHaveBeenCalledWith('Trainees:');
+
+    spy.mockRestore();
   });
 
   it('should recognize COURSE commands', () => {
-    const result = parseCommand('COURSE GETALL');
+    const spy = vi.spyOn(courseCommands, 'handleCourseCommand');
 
-    assert.notEqual(result, 'Unknown command');
+    parseCommand('COURSE GETALL');
+
+    expect(spy).toHaveBeenCalledWith('GETALL', []);
+
+    spy.mockRestore();
   });
 
   it('should reject unknown command types', () => {
-    const result = parseCommand('STUDENT GETALL');
+    const spy = vi.spyOn(console, 'log');
 
-    assert.equal(result, 'Unknown command');
+    parseCommand('STUDENT GETALL');
+
+    expect(spy).toHaveBeenCalledWith('ERROR: Unknown command');
+
+    spy.mockRestore();
   });
 
-  it('should reject empty input', () => {
-    const result = parseCommand('');
+  it('should ignore empty input', () => {
+    const spy = vi.spyOn(console, 'log');
 
-    assert.equal(result, 'Unknown command');
+    parseCommand('');
+
+    expect(spy).not.toHaveBeenCalled();
+
+    spy.mockRestore();
   });
 
   it('should be case-sensitive', () => {
-    const result = parseCommand('trainee GETALL');
+    const spy = vi.spyOn(console, 'log');
 
-    assert.equal(result, 'Unknown command');
+    parseCommand('trainee GETALL');
+
+    expect(spy).toHaveBeenCalledWith('ERROR: Unknown command');
+
+    spy.mockRestore();
   });
 
   it('should reject unknown trainee actions', () => {
-    const result = parseCommand('TRAINEE HELLO');
+    const spy = vi.spyOn(console, 'log');
 
-    assert.equal(result, 'Unknown command');
+    parseCommand('TRAINEE HELLO');
+
+    expect(spy).toHaveBeenCalledWith('ERROR: Unknown trainee command');
+
+    spy.mockRestore();
   });
 
   it('should reject unknown course actions', () => {
-    const result = parseCommand('COURSE HELLO');
+    const spy = vi.spyOn(console, 'log');
 
-    assert.equal(result, 'Unknown command');
+    parseCommand('COURSE HELLO');
+
+    expect(spy).toHaveBeenCalledWith('ERROR: Unknown course command');
+
+    spy.mockRestore();
   });
 });
