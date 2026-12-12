@@ -15,7 +15,7 @@ vi.mock('../src/storage.js', () => ({
   saveCourseData: vi.fn(),
 }));
 
-// Reset mocks before every test
+// Reset mocks before each test
 beforeEach(() => {
   vi.clearAllMocks();
 });
@@ -23,9 +23,7 @@ beforeEach(() => {
 // Test 1: Create a new course
 test('creates a new course', () => {
   // Arrange
-  const courses = [];
-
-  loadCourseData.mockReturnValue(courses);
+  loadCourseData.mockReturnValue([]);
 
   // Act
   handleCourseCommand('ADD', ['JavaScript', '2027-01-15']);
@@ -84,6 +82,7 @@ test('deletes an existing course', () => {
   handleCourseCommand('DELETE', ['12345']);
 
   // Assert
+  expect(saveCourseData).toHaveBeenCalledTimes(1);
   expect(saveCourseData).toHaveBeenCalledWith([]);
 });
 
@@ -175,12 +174,50 @@ test('gets a course by ID', () => {
   consoleSpy.mockRestore();
 });
 
-// Test 7: Reject an invalid date
-test('does not create a course with an invalid date', () => {
+// Test 7: Get all courses
+test('gets all courses sorted by start date', () => {
   // Arrange
-  const courses = [];
+  const courses = [
+    {
+      id: 1,
+      name: 'React',
+      startDate: '2027-03-15',
+      participants: [],
+    },
+    {
+      id: 2,
+      name: 'JavaScript',
+      startDate: '2027-01-15',
+      participants: [],
+    },
+  ];
 
   loadCourseData.mockReturnValue(courses);
+
+  const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {});
+
+  // Act
+  handleCourseCommand('GETALL');
+
+  // Assert
+  const output = consoleSpy.mock.calls.map((call) => call[0]);
+
+  const javascriptIndex = output.findIndex((line) =>
+    line.includes('JavaScript')
+  );
+
+  const reactIndex = output.findIndex((line) => line.includes('React'));
+
+  expect(javascriptIndex).toBeLessThan(reactIndex);
+  expect(output).toContain('Total: 2');
+
+  consoleSpy.mockRestore();
+});
+
+// Test 8: Reject an invalid date
+test('does not create a course with an invalid date', () => {
+  // Arrange
+  loadCourseData.mockReturnValue([]);
 
   // Act
   handleCourseCommand('ADD', ['JavaScript', '2027-02-30']);
@@ -189,7 +226,7 @@ test('does not create a course with an invalid date', () => {
   expect(saveCourseData).not.toHaveBeenCalled();
 });
 
-// Test 8: Reject a trainee joining the same course twice
+// Test 9: Reject duplicate course enrolment
 test('does not allow a trainee to join the same course twice', () => {
   // Arrange
   const courses = [
@@ -217,5 +254,39 @@ test('does not allow a trainee to join the same course twice', () => {
 
   // Assert
   expect(courses[0].participants).toEqual([54321]);
+  expect(saveCourseData).not.toHaveBeenCalled();
+});
+
+// Test 10: Reject a trainee joining a full course
+test('does not allow a trainee to join a full course', () => {
+  // Arrange
+  const participants = Array.from({ length: 20 }, (_, index) => index + 100);
+
+  const courses = [
+    {
+      id: 12345,
+      name: 'JavaScript',
+      startDate: '2027-01-15',
+      participants,
+    },
+  ];
+
+  const trainees = [
+    {
+      id: 54321,
+      firstName: 'John',
+      lastName: 'Doe',
+    },
+  ];
+
+  loadCourseData.mockReturnValue(courses);
+  loadTraineeData.mockReturnValue(trainees);
+
+  // Act
+  handleCourseCommand('JOIN', ['12345', '54321']);
+
+  // Assert
+  expect(courses[0].participants).toHaveLength(20);
+  expect(courses[0].participants).not.toContain(54321);
   expect(saveCourseData).not.toHaveBeenCalled();
 });
