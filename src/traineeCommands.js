@@ -115,6 +115,29 @@ function fetchAllTrainees() {
 
   console.log(`\nTotal: ${trainees.length}`);
 }
+function searchTrainees(args) {
+  if (args.length === 0) {
+    printError('Must provide a query');
+    return;
+  }
+
+  const trainees = loadTraineeData();
+  const query = args.join(' ').toLowerCase();
+  const results = trainees.filter((trainee) => {
+    const fullName = `${trainee.firstName} ${trainee.lastName}`;
+    return fullName.toLowerCase().includes(query);
+  });
+  if (results.length === 0) {
+    console.log('No trainees found');
+    return;
+  }
+
+  for (const trainee of results) {
+    console.log(`${trainee.id} ${trainee.firstName} ${trainee.lastName}`);
+  }
+
+  console.log(`\nTotal: ${results.length}`);
+}
 
 export function handleTraineeCommand(subcommand, args) {
   if (subcommand === 'ADD') {
@@ -127,5 +150,7 @@ export function handleTraineeCommand(subcommand, args) {
     fetchTrainee(args);
   } else if (subcommand === 'GETALL') {
     fetchAllTrainees();
+  } else if (subcommand === 'SEARCH') {
+    searchTrainees(args);
   }
 }

@@ -1,23 +1,6 @@
-import {
-  addTrainee,
-  updateTrainee,
-  deleteTrainee,
-  getTrainee,
-  getAllTrainees,
-  searchTrainees,
-} from './traineeCommands.js';
-
-import {
-  addCourse,
-  updateCourse,
-  deleteCourse,
-  joinCourse,
-  leaveCourse,
-  getCourse,
-  getAllCourses,
-} from './courseCommands.js';
-
-import { exportHtml } from './exportHtml.js';
+import { handleTraineeCommand } from './traineeCommands.js';
+import { handleCourseCommand } from './courseCommands.js';
+//import { exportHtml } from './exportHtml.js';
 
 import { printError } from './helpers.js';
 
@@ -45,7 +28,7 @@ export function parseCommand(command) {
           printError('Must provide first and last name');
           return;
         }
-        addTrainee(parts[2], parts[3]);
+        handleTraineeCommand('ADD', parts.slice(2));
         break;
 
       case 'UPDATE':
@@ -53,19 +36,19 @@ export function parseCommand(command) {
           printError('Must provide ID, first name and last name');
           return;
         }
-        updateTrainee(parts[2], parts[3], parts[4]);
+        handleTraineeCommand('UPDATE', parts.slice(2));
         break;
 
       case 'DELETE':
-        deleteTrainee(parts[2]);
+        handleTraineeCommand('DELETE', parts.slice(2));
         break;
 
       case 'GET':
-        getTrainee(parts[2]);
+        handleTraineeCommand('GET', parts.slice(2));
         break;
 
       case 'GETALL':
-        getAllTrainees();
+        handleTraineeCommand('GETALL', parts.slice(2));
         break;
 
       case 'SEARCH':
@@ -73,7 +56,7 @@ export function parseCommand(command) {
           printError('Must provide a query');
           return;
         }
-        searchTrainees(parts.slice(2).join(' '));
+        handleTraineeCommand('SEARCH', parts.slice(2));
         break;
 
       default:
@@ -91,7 +74,7 @@ export function parseCommand(command) {
           printError('Must provide course name and start date');
           return;
         }
-        addCourse(parts.slice(2, -1).join(' '), parts.at(-1));
+        handleCourseCommand('ADD', parts.slice(2));
         break;
 
       case 'UPDATE':
@@ -99,11 +82,11 @@ export function parseCommand(command) {
           printError('Must provide ID, name and start date.');
           return;
         }
-        updateCourse(parts[2], parts.slice(3, -1).join(' '), parts.at(-1));
+        handleCourseCommand('UPDATE', parts.slice(2));
         break;
 
       case 'DELETE':
-        deleteCourse(parts[2]);
+        handleCourseCommand('DELETE', parts.slice(2));
         break;
 
       case 'JOIN':
@@ -111,7 +94,7 @@ export function parseCommand(command) {
           printError('Must provide course ID and trainee ID');
           return;
         }
-        joinCourse(parts[2], parts[3]);
+        handleCourseCommand('JOIN', parts.slice(2));
         break;
 
       case 'LEAVE':
@@ -119,15 +102,15 @@ export function parseCommand(command) {
           printError('Must provide course ID and trainee ID');
           return;
         }
-        leaveCourse(parts[2], parts[3]);
+        handleCourseCommand('LEAVE', parts.slice(2));
         break;
 
       case 'GET':
-        getCourse(parts[2]);
+        handleCourseCommand('GET', parts.slice(2));
         break;
 
       case 'GETALL':
-        getAllCourses();
+        handleCourseCommand('GETALL', parts.slice(2));
         break;
 
       default:
