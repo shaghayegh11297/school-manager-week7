@@ -1,48 +1,134 @@
-import { describe, it } from 'node:test';
-import assert from 'node:assert/strict';
+import { test, expect, vi, afterEach } from 'vitest';
 
 import { parseCommand } from '../src/command-parser.js';
 
-describe('Command Parser', () => {
-  it('should recognize TRAINEE commands', () => {
-    const result = parseCommand('TRAINEE GETALL');
+import { handleTraineeCommand } from '../src/traineeCommands.js';
+import { handleCourseCommand } from '../src/courseCommands.js';
+import { printError } from '../src/helpers.js';
 
-    assert.notEqual(result, 'Unknown command');
-  });
+// Mock dependencies
+vi.mock('../src/traineeCommands.js', () => ({
+  handleTraineeCommand: vi.fn(),
+}));
 
-  it('should recognize COURSE commands', () => {
-    const result = parseCommand('COURSE GETALL');
+vi.mock('../src/courseCommands.js', () => ({
+  handleCourseCommand: vi.fn(),
+}));
 
-    assert.notEqual(result, 'Unknown command');
-  });
+vi.mock('../src/helpers.js', () => ({
+  printError: vi.fn(),
+}));
 
-  it('should reject unknown command types', () => {
-    const result = parseCommand('STUDENT GETALL');
+afterEach(() => {
+  vi.clearAllMocks();
+});
 
-    assert.equal(result, 'Unknown command');
-  });
+// TRAINEE COMMAND TESTS
 
-  it('should reject empty input', () => {
-    const result = parseCommand('');
+test('handles trainee commands', () => {
+  // Arrange
+  const command = 'TRAINEE ADD John Smith';
 
-    assert.equal(result, 'Unknown command');
-  });
+  // Act
+  parseCommand(command);
 
-  it('should be case-sensitive', () => {
-    const result = parseCommand('trainee GETALL');
+  // Assert
+  expect(handleTraineeCommand).toHaveBeenCalledWith([
+    'TRAINEE',
+    'ADD',
+    'John',
+    'Smith',
+  ]);
+});
 
-    assert.equal(result, 'Unknown command');
-  });
+test('handles trainee update command', () => {
+  // Arrange
+  const command = 'TRAINEE UPDATE 123 John Smith';
 
-  it('should reject unknown trainee actions', () => {
-    const result = parseCommand('TRAINEE HELLO');
+  // Act
+  parseCommand(command);
 
-    assert.equal(result, 'Unknown command');
-  });
+  // Assert
+  expect(handleTraineeCommand).toHaveBeenCalledWith([
+    'TRAINEE',
+    'UPDATE',
+    '123',
+    'John',
+    'Smith',
+  ]);
+});
 
-  it('should reject unknown course actions', () => {
-    const result = parseCommand('COURSE HELLO');
+// COURSE COMMAND TESTS
 
-    assert.equal(result, 'Unknown command');
-  });
+test('handles course commands', () => {
+  // Arrange
+  const command = 'COURSE ADD Java 2026-12-15';
+
+  // Act
+  parseCommand(command);
+
+  // Assert
+  expect(handleCourseCommand).toHaveBeenCalledWith([
+    'COURSE',
+    'ADD',
+    'Java',
+    '2026-12-15',
+  ]);
+});
+
+test('handles course join command', () => {
+  // Arrange
+  const command = 'COURSE JOIN 10 20';
+
+  // Act
+  parseCommand(command);
+
+  // Assert
+  expect(handleCourseCommand).toHaveBeenCalledWith([
+    'COURSE',
+    'JOIN',
+    '10',
+    '20',
+  ]);
+});
+
+// EMPTY COMMAND TEST
+
+test('does nothing when command is empty', () => {
+  // Arrange
+  const command = '';
+
+  // Act
+  parseCommand(command);
+
+  // Assert
+  expect(handleTraineeCommand).not.toHaveBeenCalled();
+  expect(handleCourseCommand).not.toHaveBeenCalled();
+  expect(printError).not.toHaveBeenCalled();
+});
+
+// EXPORT COMMAND TESTS
+
+test('prints an error when export file name is missing', () => {
+  // Arrange
+  const command = 'EXPORT HTML';
+
+  // Act
+  parseCommand(command);
+
+  // Assert
+  expect(printError).toHaveBeenCalledWith('Must provide a file name');
+});
+
+// UNKNOWN COMMAND TEST
+
+test('prints an error for unknown commands', () => {
+  // Arrange
+  const command = 'UNKNOWN COMMAND';
+
+  // Act
+  parseCommand(command);
+
+  // Assert
+  expect(printError).toHaveBeenCalledWith('Unknown command');
 });
