@@ -1,25 +1,131 @@
-import { saveTraineeData, loadTraineeData } from './storage.js';
+import {
+  saveTraineeData,
+  loadTraineeData,
+  loadCourseData,
+  saveCourseData,
+} from './storage.js';
+import { printError, generateUniqueId } from './helpers.js';
 
-function addTrainee() {
-  // TODO: Implement the logic
+function addTrainee(args) {
+  if (args.length !== 2) {
+    printError('Must provide first and last name');
+    return;
+  }
+  const trainees = loadTraineeData();
+  const id = generateUniqueId(trainees);
+  const newTrainee = {
+    id: id,
+    firstName: args[0],
+    lastName: args[1],
+  };
+  trainees.push(newTrainee);
+  saveTraineeData(trainees);
+  console.log(`CREATED: ${id} ${newTrainee.firstName} ${newTrainee.lastName}`);
 }
 
-function updateTrainee() {
-  // TODO: Implement the logic
+function updateTrainee(args) {
+  if (args.length !== 3) {
+    printError('Must provide ID, first and last name');
+    return;
+  }
+  const trainees = loadTraineeData();
+  const id = Number(args[0]);
+  const trainee = trainees.find((trainee) => trainee.id === id);
+  if (!trainee) {
+    printError('Trainee not found');
+    return;
+  }
+  trainee.firstName = args[1];
+  trainee.lastName = args[2];
+  saveTraineeData(trainees);
+  console.log(`UPDATED: ${id} ${trainee.firstName} ${trainee.lastName}`);
 }
 
-function deleteTrainee() {
-  // TODO: Implement the logic
-}
+function deleteTrainee(args) {
+  if (args.length !== 1) {
+    printError('Must provide ID');
+    return;
+  }
 
-function fetchTrainee() {
-  // TODO: Implement the logic
+  const trainees = loadTraineeData();
+  const id = Number(args[0]);
+
+  const trainee = trainees.find((t) => t.id === id);
+
+  if (!trainee) {
+    printError(`Trainee with ID ${id} does not exist`);
+    return;
+  }
+
+  const courses = loadCourseData();
+
+  for (const course of courses) {
+    course.participants = course.participants.filter(
+      (participantId) => participantId !== id
+    );
+  }
+
+  saveCourseData(courses);
+
+  const updatedTrainees = trainees.filter((t) => t.id !== id);
+
+  saveTraineeData(updatedTrainees);
+
+  console.log(`DELETED: ${id} ${trainee.firstName} ${trainee.lastName}`);
+}
+function fetchTrainee(args) {
+  if (args.length !== 1) {
+    printError('Must provide ID');
+    return;
+  }
+
+  const trainees = loadTraineeData();
+  const id = Number(args[0]);
+
+  const trainee = trainees.find((t) => t.id === id);
+
+  if (!trainee) {
+    printError(`Trainee with ID ${id} does not exist`);
+    return;
+  }
+
+  const courses = loadCourseData();
+
+  const courseNames = courses
+    .filter((course) => course.participants.includes(id))
+    .map((course) => course.name);
+
+  console.log(`${trainee.id} ${trainee.firstName} ${trainee.lastName}`);
+
+  console.log(
+    `Courses: ${courseNames.length > 0 ? courseNames.join(', ') : 'None'}`
+  );
 }
 
 function fetchAllTrainees() {
-  // TODO: Implement the logic
+  const trainees = loadTraineeData();
+
+  trainees.sort((a, b) => a.lastName.localeCompare(b.lastName));
+
+  console.log('Trainees:');
+
+  for (const trainee of trainees) {
+    console.log(`${trainee.id} ${trainee.firstName} ${trainee.lastName}`);
+  }
+
+  console.log(`\nTotal: ${trainees.length}`);
 }
 
 export function handleTraineeCommand(subcommand, args) {
-  // Read the subcommand and call the appropriate function with the arguments
+  if (subcommand === 'ADD') {
+    addTrainee(args);
+  } else if (subcommand === 'UPDATE') {
+    updateTrainee(args);
+  } else if (subcommand === 'DELETE') {
+    deleteTrainee(args);
+  } else if (subcommand === 'GET') {
+    fetchTrainee(args);
+  } else if (subcommand === 'GETALL') {
+    fetchAllTrainees();
+  }
 }
