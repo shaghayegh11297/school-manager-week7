@@ -73,4 +73,31 @@ describe('Command Parser', () => {
 
     spy.mockRestore();
   });
+  it('should find a trainee by name', () => {
+    const spy = vi.spyOn(console, 'log');
+
+    parseCommand('TRAINEE SEARCH John');
+
+    expect(spy).toHaveBeenCalledWith('12345 John Doe');
+
+    spy.mockRestore();
+  });
+  it('should handle no matching trainees', () => {
+    const spy = vi.spyOn(console, 'log');
+
+    parseCommand('TRAINEE SEARCH Sara');
+
+    expect(spy).toHaveBeenCalledWith('No trainees found');
+
+    spy.mockRestore();
+  });
+  it('should reject an empty search query', () => {
+    const spy = vi.spyOn(console, 'log');
+
+    parseCommand('TRAINEE SEARCH');
+
+    expect(spy).toHaveBeenCalledWith('ERROR: Must provide a query');
+
+    spy.mockRestore();
+  });
 });
