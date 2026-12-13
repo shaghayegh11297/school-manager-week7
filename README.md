@@ -1,59 +1,55 @@
 # 🎓 School Management CLI
 
-A command-line application for managing trainees and courses.
+A command-line application for managing trainees, courses, and course enrolments.
 
-This project was developed as part of the HackYourFuture Core Program, Week 7 project.
+This project was developed as part of the HackYourFuture Core Program, Week 7.
 
-The application allows users to manage trainee records, create and manage courses, handle course enrolments, and export school information into an HTML report.
+[Official Project Requirements](https://hub.hackyourfuture.nl/core-program-week-7)
 
 ## ✨ Features
 
-### 1. Trainee Management
+### Trainee Management
 
-- Add new trainees.
-- Update trainee information.
-- Delete trainees.
-- Retrieve individual trainee details.
-- Display all trainees.
+- Add, update, and delete trainees.
+- View individual trainees and list all trainees.
 - Search trainees by name.
-- Display the courses a trainee has joined.
+- View the courses a trainee has joined.
 
-### 2. Course Management
+### Course Management
 
-- Create new courses.
-- Update existing courses.
-- Delete courses.
-- Retrieve individual course details.
-- Display all courses.
-- Enrol trainees in courses.
-- Remove trainees from courses.
-- Display course participants.
+- Create, update, and delete courses.
+- View individual courses and list all courses.
+- Enrol trainees in courses and remove them.
+- View course participants.
 
-### 3. Business Rules and Validation
+### Validation and Business Rules
 
 - Maximum of 20 participants per course.
 - Maximum of 5 courses per trainee.
-- Prevent duplicate enrolments.
-- Validate course start dates.
-- Check whether trainees and courses exist before performing operations.
-- Display error messages for invalid commands and inputs.
+- Prevention of duplicate enrolments.
+- Unique ID generation.
+- Course date validation.
+- Input validation and error handling.
 
-### 4. HTML Report Export
+### HTML Report
 
-- Export trainee and course information into an HTML file.
+- Export trainee and course information.
 - Display trainee and course totals.
-- Show course participants.
-- Generate a report that can be opened in a web browser.
+- Display course participants in a user-friendly report.
 
 ## 🛠️ Technologies Used
 
-- JavaScript (ES Modules)
-- Node.js
-- Vitest
-- Prettier
-- JSON
-- HTML
-- Git and GitHub
+| Technology   | Purpose                           |
+| ------------ | --------------------------------- |
+| JavaScript   | Application logic                 |
+| Node.js      | Runtime environment               |
+| JSON         | Persistent data storage           |
+| Prompt-sync  | Command-line input                |
+| Chalk        | Coloured error messages           |
+| HTML & CSS   | Report generation and styling     |
+| Vitest       | Automated testing                 |
+| Prettier     | Code formatting                   |
+| Git & GitHub | Version control and collaboration |
 
 ## 📁 Project Structure
 
@@ -81,43 +77,52 @@ school-manager-week7/
 │   ├── command-parser.test.js
 │   └── courseCommands.test.js
 │
+├── .gitignore
+├── .prettierrc
+├── .prettierignore
 ├── package.json
 ├── package-lock.json
+├── final-report.html
 └── README.md
 ```
 
-## 🚀 Installation
+## 🚀 Getting Started
 
 ### Prerequisites
 
 - Node.js (version 20 or higher recommended)
 - npm
+- Git
 
-### 1. Clone the repository
+### Installation
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/shaghayegh11297/school-manager-week7.git
 ```
 
-### 2. Navigate to the project folder
+Navigate to the project directory:
 
 ```bash
 cd school-manager-week7
 ```
 
-### 3. Install dependencies
+Install the dependencies:
 
 ```bash
 npm install
 ```
 
-### 4. Start the application
+Start the application:
 
 ```bash
 npm start
 ```
 
 ## 💻 Available Commands
+
+Commands are case-sensitive. Enter the following commands after starting the application.
 
 ### Trainee Commands
 
@@ -126,8 +131,8 @@ npm start
 | `TRAINEE ADD John Doe`            | Add a trainee           |
 | `TRAINEE UPDATE 12345 Jane Smith` | Update a trainee        |
 | `TRAINEE DELETE 12345`            | Delete a trainee        |
-| `TRAINEE GET 12345`               | Get trainee details     |
-| `TRAINEE GETALL`                  | Display all trainees    |
+| `TRAINEE GET 12345`               | View trainee details    |
+| `TRAINEE GETALL`                  | List all trainees       |
 | `TRAINEE SEARCH John`             | Search trainees by name |
 
 ### Course Commands
@@ -137,77 +142,102 @@ npm start
 | `COURSE ADD JavaScript 2027-02-01`      | Create a course     |
 | `COURSE UPDATE 87421 NodeJS 2027-03-01` | Update a course     |
 | `COURSE DELETE 87421`                   | Delete a course     |
-| `COURSE GET 87421`                      | Get course details  |
-| `COURSE GETALL`                         | Display all courses |
+| `COURSE GET 87421`                      | View course details |
+| `COURSE GETALL`                         | List all courses    |
 | `COURSE JOIN 87421 12345`               | Enrol a trainee     |
 | `COURSE LEAVE 87421 12345`              | Remove a trainee    |
 
+The IDs above are examples. Use the actual IDs available in the application.
+
 ### HTML Export
 
-```bash
+```text
 EXPORT HTML report.html
 ```
 
-This command generates an HTML report containing trainee and course information.
+The generated HTML report can be opened in a web browser.
+
+A sample report is available in [final-report.html](./final-report.html).
 
 ### Exit the Application
 
-```bash
-QUIT
+Use one of the following options:
+
+- `QUIT`
+- `q`
+- Press `Ctrl+C`
+
+## 🏗️ Architecture
+
+The application follows a modular structure, with separate responsibilities for each component.
+
+| File                 | Responsibility                         |
+| -------------------- | -------------------------------------- |
+| `index.js`           | Application entry point and user input |
+| `command-parser.js`  | Command parsing and dispatching        |
+| `traineeCommands.js` | Trainee management                     |
+| `courseCommands.js`  | Course and enrolment management        |
+| `storage.js`         | Reading and writing JSON data          |
+| `helpers.js`         | Reusable utility functions             |
+| `exportHtml.js`      | HTML report generation                 |
+
+### Application Flow
+
+```text
+User Input
+    ↓
+Command Parser
+    ↓
+Command Handler
+    ↓
+Application Logic
+    ↓
+Data Storage / Console Output
 ```
 
-Or:
+## 💾 Data Storage
 
-```bash
-q
-```
+The application uses local JSON files for persistent data storage.
+
+- `trainees.json` stores trainee records.
+- `courses.json` stores course records and participant IDs.
+
+Data is saved to files and remains available after the application is closed and restarted.
 
 ## 🧪 Testing
 
-The project uses Vitest for automated testing.
-
-Run all tests:
+Run the automated tests:
 
 ```bash
 npm test -- --run
 ```
 
-The current test suite contains 31 tests across 4 test files.
+### Testing Results
 
-All 31 tests are currently passing.
+| Test Type             | Result                       |
+| --------------------- | ---------------------------- |
+| Automated tests       | 31/31 passed                 |
+| Manual test scenarios | 61/61 passed after retesting |
+| Identified bugs       | 4/4 fixed and retested       |
 
-## 🏗️ Architecture
+Code formatting was checked with Prettier, and the original data was restored after manual testing.
 
-The application is divided into several components:
+## 👥 Contributors
 
-- **index.js:** Application entry point and user input handling.
-- **command-parser.js:** Parses commands and directs them to the appropriate handlers.
-- **traineeCommands.js:** Handles trainee-related operations.
-- **courseCommands.js:** Handles course-related operations and enrolments.
-- **storage.js:** Reads and writes trainee and course data.
-- **helpers.js:** Contains reusable helper functions.
-- **exportHtml.js:** Generates HTML reports.
+- [Shaghayegh Faryadi](https://github.com/shaghayegh11297)
+- [Doaa Salmen](https://github.com/doaasalmeen)
 
-## 💾 Data Storage
+The project was developed collaboratively using feature branches, pull requests, code reviews, and testing.
 
-The application uses JSON files to store information:
+## 🎯 Learning Objectives
 
-- `trainees.json` stores trainee records.
-- `courses.json` stores course records and participant IDs.
+- JavaScript fundamentals and modular programming.
+- Arrays, objects, functions, and array methods.
+- File handling and persistent data storage.
+- Error handling and input validation.
+- Debugging and automated testing.
+- Collaborative software development using Git and GitHub.
 
-This allows information to persist between application sessions.
+---
 
-## 👥 Team Collaboration
-
-This project was developed collaboratively as part of the HackYourFuture Core Program.
-
-The team used:
-
-- Git for version control.
-- GitHub for collaboration.
-- Feature branches for development.
-- Pull Requests for code review and merging.
-
-## 🎯 Project Goal
-
-The goal of this project was to practise JavaScript, modular programming, file handling, command-line applications, automated testing, and collaborative software development.
+Developed as part of the HackYourFuture Core Program — Week 7.
