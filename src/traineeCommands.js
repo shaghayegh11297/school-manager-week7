@@ -25,7 +25,7 @@ function addTrainee(args) {
 
 function updateTrainee(args) {
   if (args.length !== 3) {
-    printError('Must provide ID, first and last name');
+    printError('Must provide ID, first name and last name');
     return;
   }
   const trainees = loadTraineeData();
