@@ -74,6 +74,10 @@ export function parseCommand(command) {
           printError('Must provide course name and start date');
           return;
         }
+        if (parts.length > 4) {
+          printError('Too many arguments');
+          return;
+        }
         handleCourseCommand('ADD', parts.slice(2));
         break;
 

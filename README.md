@@ -90,7 +90,7 @@ school-manager-week7/
 
 ### Prerequisites
 
-- Node.js (version 20 or higher recommended)
+- Node.js 24 (recommended)
 - npm
 - Git
 
