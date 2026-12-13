@@ -32,7 +32,7 @@ function updateTrainee(args) {
   const id = Number(args[0]);
   const trainee = trainees.find((trainee) => trainee.id === id);
   if (!trainee) {
-    printError('Trainee not found');
+    printError(`Trainee with ID ${id} does not exist`);
     return;
   }
   trainee.firstName = args[1];
@@ -127,10 +127,7 @@ function searchTrainees(args) {
     const fullName = `${trainee.firstName} ${trainee.lastName}`;
     return fullName.toLowerCase().includes(query);
   });
-  if (results.length === 0) {
-    console.log('No trainees found');
-    return;
-  }
+  console.log('Results:');
 
   for (const trainee of results) {
     console.log(`${trainee.id} ${trainee.firstName} ${trainee.lastName}`);

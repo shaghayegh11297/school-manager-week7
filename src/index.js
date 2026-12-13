@@ -14,5 +14,11 @@ console.log('Enter a command or type QUIT or q to exit.');
 
 while (true) {
   const command = prompt('> ');
+
+  if (command === null) {
+    console.log('\nGoodbye!');
+    break;
+  }
+
   parseCommand(command);
 }

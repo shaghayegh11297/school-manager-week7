@@ -87,7 +87,8 @@ describe('Command Parser', () => {
 
     parseCommand('TRAINEE SEARCH Sara');
 
-    expect(spy).toHaveBeenCalledWith('No trainees found');
+    expect(spy).toHaveBeenCalledWith('Results:');
+    expect(spy).toHaveBeenCalledWith('\nTotal: 0');
 
     spy.mockRestore();
   });
