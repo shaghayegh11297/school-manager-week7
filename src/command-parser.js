@@ -1,6 +1,6 @@
 import { handleTraineeCommand } from './traineeCommands.js';
 import { handleCourseCommand } from './courseCommands.js';
-//import { exportHtml } from './exportHtml.js';
+import { exportHtml } from './exportHtml.js';
 
 import { printError } from './helpers.js';
 
