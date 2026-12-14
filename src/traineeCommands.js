@@ -32,7 +32,7 @@ function updateTrainee(args) {
   const id = Number(args[0]);
   const trainee = trainees.find((trainee) => trainee.id === id);
   if (!trainee) {
-    printError(`Trainee with ID ${id} does not exist`);
+    printError(`Trainee with ID ${args[0]} does not exist`);
     return;
   }
   trainee.firstName = args[1];
@@ -53,7 +53,7 @@ function deleteTrainee(args) {
   const trainee = trainees.find((t) => t.id === id);
 
   if (!trainee) {
-    printError(`Trainee with ID ${id} does not exist`);
+    printError(`Trainee with ID ${args[0]} does not exist`);
     return;
   }
 
@@ -85,7 +85,7 @@ function fetchTrainee(args) {
   const trainee = trainees.find((t) => t.id === id);
 
   if (!trainee) {
-    printError(`Trainee with ID ${id} does not exist`);
+    printError(`Trainee with ID ${args[0]} does not exist`);
     return;
   }
 
