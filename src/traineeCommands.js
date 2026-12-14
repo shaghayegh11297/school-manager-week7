@@ -25,14 +25,14 @@ function addTrainee(args) {
 
 function updateTrainee(args) {
   if (args.length !== 3) {
-    printError('Must provide ID, first and last name');
+    printError('Must provide ID, first name and last name');
     return;
   }
   const trainees = loadTraineeData();
   const id = Number(args[0]);
   const trainee = trainees.find((trainee) => trainee.id === id);
   if (!trainee) {
-    printError('Trainee not found');
+    printError(`Trainee with ID ${args[0]} does not exist`);
     return;
   }
   trainee.firstName = args[1];
@@ -53,7 +53,7 @@ function deleteTrainee(args) {
   const trainee = trainees.find((t) => t.id === id);
 
   if (!trainee) {
-    printError(`Trainee with ID ${id} does not exist`);
+    printError(`Trainee with ID ${args[0]} does not exist`);
     return;
   }
 
@@ -85,7 +85,7 @@ function fetchTrainee(args) {
   const trainee = trainees.find((t) => t.id === id);
 
   if (!trainee) {
-    printError(`Trainee with ID ${id} does not exist`);
+    printError(`Trainee with ID ${args[0]} does not exist`);
     return;
   }
 
@@ -127,10 +127,7 @@ function searchTrainees(args) {
     const fullName = `${trainee.firstName} ${trainee.lastName}`;
     return fullName.toLowerCase().includes(query);
   });
-  if (results.length === 0) {
-    console.log('No trainees found');
-    return;
-  }
+  console.log('Results:');
 
   for (const trainee of results) {
     console.log(`${trainee.id} ${trainee.firstName} ${trainee.lastName}`);

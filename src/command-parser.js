@@ -48,6 +48,10 @@ export function parseCommand(command) {
         break;
 
       case 'GETALL':
+        if (parts.length > 2) {
+          printError('Too many arguments');
+          return;
+        }
         handleTraineeCommand('GETALL', parts.slice(2));
         break;
 
@@ -74,6 +78,10 @@ export function parseCommand(command) {
           printError('Must provide course name and start date');
           return;
         }
+        if (parts.length > 4) {
+          printError('Too many arguments');
+          return;
+        }
         handleCourseCommand('ADD', parts.slice(2));
         break;
 
@@ -82,10 +90,18 @@ export function parseCommand(command) {
           printError('Must provide ID, name and start date.');
           return;
         }
+        if (parts.length > 5) {
+          printError('Too many arguments');
+          return;
+        }
         handleCourseCommand('UPDATE', parts.slice(2));
         break;
 
       case 'DELETE':
+        if (parts.length > 3) {
+          printError('Too many arguments');
+          return;
+        }
         handleCourseCommand('DELETE', parts.slice(2));
         break;
 
@@ -106,10 +122,18 @@ export function parseCommand(command) {
         break;
 
       case 'GET':
+        if (parts.length > 3) {
+          printError('Too many arguments');
+          return;
+        }
         handleCourseCommand('GET', parts.slice(2));
         break;
 
       case 'GETALL':
+        if (parts.length > 2) {
+          printError('Too many arguments');
+          return;
+        }
         handleCourseCommand('GETALL', parts.slice(2));
         break;
 
